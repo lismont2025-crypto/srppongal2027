@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pongal 2027 – T-Shirt Size & Payment</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#0ea5e9;--green:#84cc16;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#0f172a,#164e63);color:white;padding:26px 18px}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}header h1{margin:0;font-size:clamp(23px,4vw,34px)}header p{margin:6px 0 0;color:#cbd5e1}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{flex:1;min-width:170px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;font:600 14px inherit;cursor:pointer;background:#0f766e;color:white}button.secondary{background:#e2e8f0;color:#172033}button.add{background:#2563eb}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px}.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0f172a08}.card h2{margin:0;padding:11px 14px;background:#fef08a;color:#292524;font-size:17px}.card table{width:100%;min-width:610px;border-collapse:collapse}.card th{background:#0ea5e9;color:#062b3a;text-align:left;padding:9px 10px;font-size:12px}.card td{border-top:1px solid var(--line);padding:7px 9px}.card tr:hover td{background:#f8fafc}.name{border:0;background:transparent;width:100%;font:inherit;min-width:90px;padding:3px}.money{width:88px;max-width:100%;padding:6px;border:1px solid var(--line);border-radius:7px;font:inherit}.balance-cell{font-weight:700;white-space:nowrap}.status{border:0;border-radius:20px;padding:5px 9px;font-weight:700;font-size:11px;cursor:pointer;background:#fee2e2;color:#b91c1c}.status.paid{background:#dcfce7;color:#166534}.row-actions{width:28px;text-align:center}.del{background:transparent;color:#94a3b8;padding:2px 5px;font-size:18px}.del:hover{color:#dc2626}.empty{color:#94a3b8;text-align:center;padding:18px}
+.total-card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 24px}.total-card h2{margin:0 0 12px}.totals{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#ecfccb;border-radius:10px;padding:8px 13px;font-weight:700}.pill span{color:#365314;margin-left:7px}
+footer{color:var(--muted);text-align:center;padding:12px 0 28px;font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:0 12px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}}
+@media print{body{background:white}.toolbar,footer,.row-actions,header p{display:none!important}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.card,.total-card{break-inside:avoid;box-shadow:none}.name{color:black}}
+
+/* Advanced, clean payment dashboard */
+body{background:radial-gradient(circle at top right,#e0f2fe 0,transparent 36%),#f3f6fb}
+header{padding:30px 20px;background:linear-gradient(125deg,#101827 0%,#123b59 55%,#075985 100%);box-shadow:0 10px 30px #0f172a20}
+header h1{letter-spacing:.4px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{border:1px solid #e5edf5;border-radius:18px;padding:18px;box-shadow:0 5px 20px #0f172a08;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-18px;top:-22px;width:70px;height:70px;border-radius:50%;background:#e0f2fe;opacity:.8}
+.stat strong{font-size:clamp(20px,2.5vw,29px);position:relative;z-index:1;color:#123b59}
+.stat:nth-child(6) strong{color:#15803d}.stat:nth-child(7) strong{color:#b91c1c}
+.toolbar{padding:14px;background:#fff;border:1px solid #e5edf5;border-radius:16px;box-shadow:0 5px 18px #0f172a08}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid #e1eaf3;border-radius:19px;box-shadow:0 8px 24px #0f172a0b;min-width:0}
+.card h2{background:linear-gradient(115deg,#e0f2fe,#eff6ff);padding:16px 18px;color:#16324b;font-size:22px}
+.card table{min-width:700px}
+.card th{background:#164e63;color:#fff;padding:11px 9px;font-size:11px;letter-spacing:.3px}
+.card td{padding:9px 8px;vertical-align:middle}
+.card .name{min-width:110px;font-weight:600}
+.money{width:100px;border:1px solid #dce5ef;background:#fbfdff;border-radius:8px}
+.balance-cell{color:#b91c1c;font-variant-numeric:tabular-nums}
+.status{white-space:nowrap}
+.pay-now{background:#2563eb;padding:7px 10px;font-size:11px;border-radius:8px;white-space:nowrap}
+.pay-now:hover{background:#1d4ed8}
+.card table{display:block;overflow-x:auto}
+.total-card{border:1px solid #e1eaf3;border-radius:20px;box-shadow:0 8px 24px #0f172a0b;padding:22px}
+.total-card h2{font-size:22px;color:#16324b}
+.totals{gap:12px}
+.pill{border-radius:13px;padding:13px 16px;background:#f0fdf4;border:1px solid #dcfce7}
+.pill span{display:block;margin:4px 0 0;color:#166534;font-size:15px}
+.pill:nth-last-child(2){background:#dbeafe;border-color:#bfdbfe;color:#1e40af}
+.pill:nth-last-child(2) span{color:#1e40af}
+footer{font-size:13px}
+.pay-modal-backdrop{position:fixed;inset:0;background:rgba(8,20,36,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.pay-modal-backdrop.open{display:flex}
+.pay-modal{width:min(460px,100%);background:#fff;border-radius:24px;padding:25px;box-shadow:0 30px 90px #0004}
+.pay-modal h2{margin:0 0 5px;font-size:25px;color:#123b59}.pay-modal .sub{color:#64748b;margin:0 0 20px}
+.pay-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.pay-detail{background:#f1f5f9;border-radius:12px;padding:12px}.pay-detail small{display:block;color:#64748b}.pay-detail strong{font-size:17px}
+.pay-modal label{display:block;font-weight:700;margin:0 0 7px}.pay-modal input{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;font-size:20px}
+.pay-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.pay-cancel{background:#e2e8f0;color:#172033}.pay-save{background:#2563eb}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{padding:0 10px}.toolbar{padding:10px}.stats{gap:8px}.stat{padding:13px}.card h2{font-size:20px;padding:14px}.total-card{padding:15px}.pay-modal{padding:20px}}
+@media print{body{background:#fff}.toolbar,footer,.row-actions,.pay-modal-backdrop{display:none!important}.grid{grid-template-columns:1fr}.card table{min-width:0;display:table;overflow:visible}.card{break-inside:avoid}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🌾 PONGAL 2027</h1><p>T-Shirt Size & Payment Tracker · Edit names and payment status</p></div></header>
+<main class="wrap">
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><small>Total Members</small><strong id="allCount">48</strong></div>
+    <div class="stat"><small>Paid</small><strong id="paidCount">0</strong></div>
+    <div class="stat"><small>Pending</small><strong id="pendingCount">48</strong></div>
+    <div class="stat"><small>Payment Progress</small><strong id="progress">0%</strong></div><div class="stat"><small>Total To Collect</small><strong id="expectedTotal">₹0</strong></div><div class="stat"><small>Total Received</small><strong id="receivedTotal">₹0</strong></div><div class="stat"><small>Balance To Receive</small><strong id="balanceTotal">₹0</strong></div>
+  </section>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search name…" aria-label="Search name">
+    <select id="filter"><option value="all">All payments</option><option value="pending">Pending only</option><option value="paid">Paid only</option></select>
+    <button class="add" id="addBtn">＋ Add member</button>
+    <button class="secondary" id="printBtn">Print</button>
+    <button class="secondary" id="csvBtn">Export CSV</button><button class="secondary" id="paymentBtn">Payment Summary</button>
+    <button class="secondary" id="resetBtn">Reset original</button>
+  </div>
+  <section class="grid" id="tables"></section>
+  <section class="total-card"><h2>Size-wise Total</h2><div class="totals" id="totals"></div></section>
+  <footer>Changes are saved automatically in this browser on this device.</footer>
+</main>
+<div class="pay-modal-backdrop" id="payModal" role="dialog" aria-modal="true">
+ <div class="pay-modal">
+  <h2 id="payMemberName">Receive Payment</h2><p class="sub">Record an additional payment for this member.</p>
+  <div class="pay-details"><div class="pay-detail"><small>Total to collect</small><strong id="payDue">₹0</strong></div><div class="pay-detail"><small>Already received</small><strong id="payAlready">₹0</strong></div><div class="pay-detail"><small>Balance due</small><strong id="payBalance">₹0</strong></div><div class="pay-detail"><small>Size</small><strong id="paySize">—</strong></div></div>
+  <label for="payInput">Received now (₹)</label><input id="payInput" type="number" min="0.01" step="0.01" placeholder="Enter payment amount">
+  <div class="pay-modal-actions"><button class="pay-cancel" id="payCancel">Cancel</button><button class="pay-save" id="paySave">＋ Add Received</button></div>
+ </div>
+</div>
+<script>
+const original = {
+"S":["SANCHU","SIDDHARTH","AATHVIK"],
+"M":["BALA","DHEENA","THAMBA","PRAVEEN","SABARI","KADTHIR SELVAN","NITHIYANANTHAN"],
+"L":["CHANDRU","NAVEEN-A","ESA","BHARATH","BABLU","NAVEEN-B","VISHNU","SARAVANAN","SANTHOSH","ALAVANTHAN","CHENDRAS","THANGAVEL","PRASANTH","KADTHIR"],
+"XL":["VELU","MANIKAM","VEERAMANI","LOGU","PRAKASH","THANGAVELU","MOHAN RAJ","ANANTH","GOPAL","RAJA","VIJI","AJITH","RANGASAMI","CHELLATHURAI"],
+"2XL":["HARI","JEEVA","KRISHNA","GOVIND","KARTHI","BOOPATHI","MANI","MANIKANDAN","SAMINADHAN"],
+"4XL":["ELANGO"]
+};
+const key='pongal2027_tracker_v1';
+let data;
+try{data=JSON.parse(localStorage.getItem(key))||null}catch(e){}
+if(!data)data=Object.fromEntries(Object.entries(original).map(([s,n])=>[s,n.map(name=>({name,status:'pending',due:0,received:0}))]));
+for(const s of Object.keys(original)){data[s]=data[s]||[];data[s].forEach(m=>{m.due=Number(m.due)||0;m.received=Number(m.received)||0;});}
+const sizes=Object.keys(original);
+const save=()=>localStorage.setItem(key,JSON.stringify(data));let payTarget=null;const fmtMoney=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ const query=document.getElementById('search').value.trim().toLowerCase(), filter=document.getElementById('filter').value;
+ const root=document.getElementById('tables');root.innerHTML='';
+ let total=0,paid=0;
+ sizes.forEach(size=>{
+   const members=data[size]||[];
+   const shown=members.map((m,i)=>({...m,i})).filter(m=>(!query||m.name.toLowerCase().includes(query))&&(filter==='all'||m.status===filter));
+   const card=document.createElement('article');card.className='card';
+   card.innerHTML=`<h2>SIZE - ${size} <span style="float:right;font-size:13px;font-weight:500">${members.length} members</span></h2>
+   <table><thead><tr><th>NAME</th><th>TO COLLECT ₹</th><th>RECEIVED ₹</th><th>BALANCE ₹</th><th>STATUS</th><th class="row-actions">PAYMENT</th><th class="row-actions"></th></tr></thead><tbody>
+   ${shown.length?shown.map(m=>`<tr><td><input class="name" aria-label="Member name" data-size="${size}" data-index="${m.i}" value="${esc(m.name)}"></td><td><input class="money due" type="number" min="0" step="0.01" data-size="${size}" data-index="${m.i}" value="${Number(m.due)||0}"></td><td><input class="money received" type="number" min="0" step="0.01" data-size="${size}" data-index="${m.i}" value="${Number(m.received)||0}"></td><td class="balance-cell">₹${Math.max(0,(Number(m.due)||0)-(Number(m.received)||0)).toFixed(2)}</td><td><span class="status ${Number(m.due)>0&&Number(m.received)>=Number(m.due)?'paid':''}">${Number(m.due)>0&&Number(m.received)>=Number(m.due)?'PAID':Number(m.received)>0?'PARTIAL':'PENDING'}</span></td><td class="row-actions"><button class="pay-now" data-pay="${size}" data-index="${m.i}">＋ RECEIVE</button></td><td class="row-actions"><button class="del title="Delete member" data-delete="${size}" data-index="${m.i}">×</button></td></tr>`).join(''):`<tr><td colspan="7" class="empty">No members match</td></tr>`}
+   </tbody></table>`;
+   root.appendChild(card);
+   total+=members.length;paid+=members.filter(m=>(Number(m.due)||0)>0&&(Number(m.received)||0)>=(Number(m.due)||0)).length;
+ });
+ document.getElementById('allCount').textContent=total;
+ document.getElementById('paidCount').textContent=paid;
+ document.getElementById('pendingCount').textContent=total-paid;
+ const expected=sizes.reduce((a,s)=>a+data[s].reduce((b,m)=>b+(Number(m.due)||0),0),0);
+ const received=sizes.reduce((a,s)=>a+data[s].reduce((b,m)=>b+(Number(m.received)||0),0),0);
+ const balance=Math.max(0,expected-received);const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+ document.getElementById('progress').textContent=(total?Math.round(paid/total*100):0)+'%';
+ document.getElementById('expectedTotal').textContent=money(expected);
+ document.getElementById('receivedTotal').textContent=money(received);
+ document.getElementById('balanceTotal').textContent=money(balance);
+ document.getElementById('totals').innerHTML=sizes.map(s=>`<div class="pill">${s}<span>${data[s].length}</span></div>`).join('')+`<div class="pill">GRAND TOTAL<span>${total}</span></div>`;
+}
+document.getElementById('tables').addEventListener('change',e=>{
+ if(e.target.matches('.name,.money')){const s=e.target.dataset.size,i=+e.target.dataset.index,m=data[s][i];
+ if(e.target.matches('.name'))m.name=e.target.value.trim();
+ else if(e.target.matches('.due'))m.due=Math.max(0,Number(e.target.value)||0);
+ else if(e.target.matches('.received'))m.received=Math.max(0,Number(e.target.value)||0);
+ save();render();}
+});
+document.getElementById('tables').addEventListener('click',e=>{
+ const pay=e.target.closest('[data-pay]');if(pay){const s=pay.dataset.pay,i=Number(pay.dataset.index);payTarget={size:s,index:i};const m=data[s][i],due=Number(m.due)||0,got=Number(m.received)||0;
+ document.getElementById('payMemberName').textContent=m.name+' · Receive Payment';document.getElementById('payDue').textContent=fmtMoney(due);document.getElementById('payAlready').textContent=fmtMoney(got);document.getElementById('payBalance').textContent=fmtMoney(Math.max(0,due-got));document.getElementById('paySize').textContent=s;document.getElementById('payInput').value='';document.getElementById('payModal').classList.add('open');document.getElementById('payInput').focus();return;}
+ const t=e.target.closest('[data-toggle]'),d=e.target.closest('[data-delete]');
+ if(t){const s=t.dataset.toggle,i=+t.dataset.index;data[s][i].status=data[s][i].status==='paid'?'pending':'paid';save();render();}
+ if(d){const s=d.dataset.delete,i=+d.dataset.index;if(confirm('Delete this member?')){data[s].splice(i,1);save();render();}}
+});
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('filter').addEventListener('change',render);
+document.getElementById('addBtn').addEventListener('click',()=>{
+ const name=prompt('Enter member name:');if(!name||!name.trim())return;
+ const size=prompt('Enter size: S, M, L, XL, 2XL or 4XL','M');if(!size)return;
+ const s=size.trim().toUpperCase();if(!sizes.includes(s)){alert('Please enter a valid size.');return;}
+ data[s].push({name:name.trim(),status:'pending',due:0,received:0});save();render();
+});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('Reset all names and payments to the original PDF list?')){data=Object.fromEntries(Object.entries(original).map(([s,n])=>[s,n.map(name=>({name,status:'pending'}))]));save();render();}});
+document.getElementById('csvBtn').addEventListener('click',()=>{
+ const rows=[['SIZE','NAME','TO COLLECT','RECEIVED','BALANCE','STATUS']];sizes.forEach(s=>data[s].forEach(m=>{const due=Number(m.due)||0,rec=Number(m.received)||0;rows.push([s,m.name,due,rec,Math.max(0,due-rec),due>0&&rec>=due?'PAID':rec>0?'PARTIAL':'PENDING']);}));
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='PONGAL-2027-PAYMENTS.csv';a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById('paymentBtn').addEventListener('click',()=>{
+ const due=sizes.reduce((a,s)=>a+data[s].reduce((b,m)=>b+(Number(m.due)||0),0),0);
+ const got=sizes.reduce((a,s)=>a+data[s].reduce((b,m)=>b+(Number(m.received)||0),0),0);
+ alert('PAYMENT SUMMARY\\n\\nTotal to collect: ₹'+due.toLocaleString('en-IN')+'\\nTotal received: ₹'+got.toLocaleString('en-IN')+'\\nBalance to receive: ₹'+Math.max(0,due-got).toLocaleString('en-IN'));
+});
+function closePayModal(){document.getElementById('payModal').classList.remove('open');payTarget=null;}
+document.getElementById('payCancel').addEventListener('click',closePayModal);
+document.getElementById('payModal').addEventListener('click',e=>{if(e.target.id==='payModal')closePayModal();});
+document.getElementById('paySave').addEventListener('click',()=>{if(!payTarget)return;const amount=Number(document.getElementById('payInput').value);if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid payment amount.');return;}const m=data[payTarget.size][payTarget.index];m.received=(Number(m.received)||0)+amount;save();closePayModal();render();});
+render();
+</script>
+</body></html>
