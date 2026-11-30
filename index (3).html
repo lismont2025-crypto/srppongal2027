@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pongal 2027 – Shared T-Shirt & Payment Tracker</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#164e63;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#101827,#123b59 60%,#075985);color:#fff;padding:26px 18px}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}h1{margin:0;font-size:clamp(24px,4vw,34px)}header p{margin:6px 0 0;color:#dbeafe}
+.toolbar,.panel,.stat,.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 20px #0f172a0a}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;padding:13px;margin:18px 0}
+input,select{font:inherit;border:1px solid #cbd5e1;border-radius:9px;padding:10px;min-width:0}
+.toolbar input{flex:1;min-width:180px}button{border:0;border-radius:9px;padding:10px 14px;background:#0f766e;color:white;font:600 14px system-ui;cursor:pointer}
+button.secondary{background:#e2e8f0;color:#172033}button.blue{background:#2563eb}button.red{background:#b91c1c}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:#123b59;margin-top:4px}
+.panel{padding:17px;margin:18px 0}.panel h2{margin:0 0 10px;color:#16324b}
+.price-grid{display:grid;grid-template-columns:repeat(6,minmax(95px,1fr));gap:9px}.price-item{display:flex;flex-direction:column;gap:5px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.card{overflow:hidden;min-width:0}.card h2{margin:0;padding:13px 16px;background:#e0f2fe;color:#16324b}
+table{width:100%;border-collapse:collapse}th{background:#164e63;color:#fff;text-align:left;padding:9px;font-size:12px}td{border-top:1px solid var(--line);padding:8px}
+td input{width:100%;padding:7px}.money{width:105px}.balance{font-weight:700;color:var(--red);white-space:nowrap}
+.pill{display:inline-block;background:#ecfccb;padding:8px 12px;border-radius:10px;margin:4px;font-weight:700}
+.actions{white-space:nowrap}.hidden{display:none!important}.muted{color:var(--muted)}.status{font-weight:700;font-size:12px}
+#loginBox{max-width:420px;margin:30px auto}.login-row{display:flex;gap:8px;flex-wrap:wrap}.login-row input{flex:1}
+.notice{padding:11px 13px;background:#eff6ff;border-radius:10px;color:#1e40af;margin:12px 0}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.price-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.wrap{padding:0 10px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:20px}.price-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{.toolbar,.admin-only,#loginBox,footer{display:none!important}body{background:#fff}.grid{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>🌾 PONGAL 2027</h1><p>T-Shirt Size & Payment Tracker · Shared live view</p></div></header>
+<main class="wrap">
+<section id="loginBox" class="panel">
+ <h2>Admin Login</h2><p class="muted">Friends can view this page without signing in. Only the approved admin account can edit.</p>
+ <div class="login-row"><input id="email" type="email" placeholder="Admin email"><input id="password" type="password" placeholder="Password"></div>
+ <button id="loginBtn" style="margin-top:10px">Admin Login</button><button id="logoutBtn" class="secondary hidden">Logout</button>
+ <p id="loginMsg" class="muted"></p>
+</section>
+<div id="status" class="notice">Connecting to shared tracker…</div>
+<section class="stats">
+ <div class="stat"><small>Total Members</small><strong id="allCount">0</strong></div>
+ <div class="stat"><small>Fully Paid</small><strong id="paidCount">0</strong></div>
+ <div class="stat"><small>Pending / Partial</small><strong id="pendingCount">0</strong></div>
+ <div class="stat"><small>Payment Progress</small><strong id="progress">0%</strong></div>
+ <div class="stat"><small>Total To Collect</small><strong id="expected">₹0</strong></div>
+ <div class="stat"><small>Total Received</small><strong id="received">₹0</strong></div>
+ <div class="stat"><small>Balance To Receive</small><strong id="balance">₹0</strong></div>
+</section>
+<section class="panel">
+ <h2>Shirt Price List</h2><p class="muted">Price is set once for each size and applied to every member in that size.</p>
+ <div id="prices" class="price-grid"></div>
+ <button id="savePrices" class="admin-only hidden" style="margin-top:12px">Save Shirt Prices</button>
+</section>
+<div class="toolbar">
+ <input id="search" type="search" placeholder="Search member name…">
+ <select id="filter"><option value="all">All payments</option><option value="pending">Pending / Partial</option><option value="paid">Paid</option></select>
+ <button id="addBtn" class="blue admin-only hidden">＋ Add Member</button>
+ <button id="printBtn" class="secondary">Print</button>
+ <button id="csvBtn" class="secondary">Export CSV</button>
+ <span id="role" class="muted" style="align-self:center">View only</span>
+</div>
+<section id="tables" class="grid"></section>
+<footer>Shared live data · Admin changes appear for everyone viewing this website.</footer>
+</main>
+<script>
+const SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY";
+const sizes = ["S","M","L","XL","2XL","4XL"];
+const money = n => "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+let sb, isAdmin=false, members=[], prices={};
+const $ = id => document.getElementById(id);
+function msg(t){$("status").textContent=t}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setAdmin(v){
+ isAdmin=v;
+ document.querySelectorAll(".admin-only").forEach(x=>x.classList.toggle("hidden",!v));
+ $("logoutBtn").classList.toggle("hidden",!v);
+ $("loginBtn").classList.toggle("hidden",v);
+ $("email").classList.toggle("hidden",v);$("password").classList.toggle("hidden",v);
+ $("role").textContent=v?"ADMIN – Full access":"FRIENDS – View only";
+}
+async function refresh(){
+ const [mr,pr]=await Promise.all([sb.from("members").select("*").order("size").order("name"),sb.from("shirt_prices").select("*")]);
+ if(mr.error||pr.error){msg("Could not load shared data: "+(mr.error||pr.error).message);return}
+ members=mr.data||[];prices=Object.fromEntries((pr.data||[]).map(x=>[x.size,Number(x.price)]));
+ sizes.forEach(s=>{if(prices[s]===undefined)prices[s]=0});
+ render();
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase(),f=$("filter").value;
+ const paid=members.filter(m=>Number(m.due)>0&&Number(m.received)>=Number(m.due)).length;
+ const due=members.reduce((a,m)=>a+Number(m.due||0),0),got=members.reduce((a,m)=>a+Number(m.received||0),0);
+ $("allCount").textContent=members.length;$("paidCount").textContent=paid;$("pendingCount").textContent=members.length-paid;
+ $("progress").textContent=(members.length?Math.round(paid/members.length*100):0)+"%";
+ $("expected").textContent=money(due);$("received").textContent=money(got);$("balance").textContent=money(Math.max(0,due-got));
+ $("prices").innerHTML=sizes.map(s=>`<label class="price-item">${s} Size<input class="priceInput" data-size="${s}" type="number" min="0" step=".01" value="${prices[s]||0}" ${isAdmin?"":"disabled"}></label>`).join("");
+ $("tables").innerHTML=sizes.map(s=>{
+  const list=members.filter(m=>m.size===s&&(!q||m.name.toLowerCase().includes(q))).filter(m=>f==="all"||(f==="paid"?(m.due>0&&m.received>=m.due):!(m.due>0&&m.received>=m.due)));
+  return `<article class="card"><h2>SIZE – ${s} <span style="float:right;font-size:13px">${members.filter(m=>m.size===s).length} members</span></h2>
+  <div style="overflow-x:auto"><table><thead><tr><th>NAME</th><th>TO COLLECT</th><th>RECEIVED</th><th>BALANCE</th><th>STATUS</th>${isAdmin?"<th>ACTIONS</th>":""}</tr></thead><tbody>
+  ${list.length?list.map(m=>`<tr><td>${isAdmin?`<input data-name="${m.id}" value="${esc(m.name)}" aria-label="Member name">`:esc(m.name)}</td>
+  <td>${money(m.due)}</td><td>${money(m.received)}</td><td class="balance">${money(Math.max(0,m.due-m.received))}</td>
+  <td class="status">${m.due>0&&m.received>=m.due?"PAID":m.received>0?"PARTIAL":"PENDING"}</td>
+  ${isAdmin?`<td class="actions"><button data-pay="${m.id}">＋ Receive</button> <button class="red" data-delete="${m.id}">Delete</button></td>`:""}</tr>`).join(""):`<tr><td colspan="${isAdmin?6:5}" class="muted">No members</td></tr>`}
+  </tbody></table></div></article>`;
+ }).join("");
+}
+$("loginBtn").onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});$("loginMsg").textContent=error?error.message:"Login successful";};
+$("logoutBtn").onclick=async()=>{await sb.auth.signOut();};
+$("addBtn").onclick=async()=>{
+ const name=prompt("Enter member name:");if(!name||!name.trim())return;
+ const size=(prompt("Enter size: S, M, L, XL, 2XL or 4XL","M")||"").trim().toUpperCase();
+ if(!sizes.includes(size)){alert("Please enter a valid size.");return}
+ const {error}=await sb.from("members").insert({name:name.trim(),size,due:prices[size]||0,received:0});
+ if(error)alert(error.message);else await refresh();
+};
+$("tables").addEventListener("change",async e=>{
+ const id=e.target.dataset.name;if(id){const {error}=await sb.from("members").update({name:e.target.value.trim()}).eq("id",id);if(error)alert(error.message);await refresh();}
+});
+$("tables").addEventListener("click",async e=>{
+ const del=e.target.closest("[data-delete]");if(del){if(!confirm("Delete this member?"))return;const {error}=await sb.from("members").delete().eq("id",del.dataset.delete);if(error)alert(error.message);await refresh();return}
+ const pay=e.target.closest("[data-pay]");if(pay){const m=members.find(x=>x.id===pay.dataset.pay);const amount=Number(prompt("Received now (₹):"));if(!Number.isFinite(amount)||amount<=0)return;const {error}=await sb.from("members").update({received:Number(m.received||0)+amount}).eq("id",m.id);if(error)alert(error.message);await refresh();}
+});
+$("savePrices").onclick=async()=>{
+ const next={};document.querySelectorAll(".priceInput").forEach(x=>next[x.dataset.size]=Math.max(0,Number(x.value)||0));
+ for(const s of sizes){const {error}=await sb.from("shirt_prices").upsert({size:s,price:next[s]});if(error){alert(error.message);return}}
+ for(const s of sizes){const {error}=await sb.from("members").update({due:next[s]}).eq("size",s);if(error){alert(error.message);return}}
+ await refresh();alert("Shirt prices saved and applied to all members in each size.");
+};
+$("search").oninput=render;$("filter").onchange=render;$("printBtn").onclick=()=>window.print();
+$("csvBtn").onclick=()=>{
+ const rows=[["SIZE","NAME","TO COLLECT","RECEIVED","BALANCE","STATUS"],...members.map(m=>[m.size,m.name,m.due,m.received,Math.max(0,m.due-m.received),m.due>0&&m.received>=m.due?"PAID":m.received>0?"PARTIAL":"PENDING"])];
+ const csv="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="PONGAL-2027-PAYMENTS.csv";a.click();URL.revokeObjectURL(a.href);
+};
+async function start(){
+ if(SUPABASE_URL.startsWith("PASTE_")||SUPABASE_ANON_KEY.startsWith("PASTE_")){msg("Setup required: add your Supabase Project URL and anon key in index.html. Follow README.");return}
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {data:{session}}=await sb.auth.getSession();
+ async function applySession(session){
+  let admin=false;
+  if(session){const {data,error}=await sb.rpc("is_pongal_admin");admin=!error&&data===true;}
+  setAdmin(admin);
+  if(session&&!admin)$("loginMsg").textContent="This account is not approved as an admin. You still have view-only access.";
+ }
+ await applySession(session);
+ sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>applySession(session),0);});
+ await refresh();msg("Connected. Shared tracker is live.");
+ sb.channel("pongal-live").on("postgres_changes",{event:"*",schema:"public",table:"members"},refresh)
+   .on("postgres_changes",{event:"*",schema:"public",table:"shirt_prices"},refresh).subscribe();
+}
+start();
+</script></body></html>
